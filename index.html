@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaled Pacheco Hernandez | Frontend &amp; Mobile Developer</title>
+  <meta name="description" content="Portafolio profesional de Kaled Pacheco Hernandez, Desarrollador Frontend y Movil. Transformo ideas en proyectos visualmente atractivos." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Orbitron + Inter + Share Tech Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            inter:    ['Inter', 'sans-serif'],
+            mono:     ['Share Tech Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==============================================
+       RESET & BASE
+    ============================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: #080812;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Atmospheric scanline overlay */
+    body::before {
+      content: '';
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 2px,
+        rgba(0,255,255,0.01) 2px, rgba(0,255,255,0.01) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ==============================================
+       ANIMATIONS
+    ============================================== */
+    @keyframes glitch {
+      0%,100% { clip-path: inset(0 0 98% 0);  transform: translate(-2px, 0); }
+      10%      { clip-path: inset(20% 0 60% 0); transform: translate(2px, 0);  }
+      20%      { clip-path: inset(60% 0 15% 0); transform: translate(-1px, 0); }
+      30%      { clip-path: inset(40% 0 40% 0); transform: translate(1px, 2px);}
+      40%      { clip-path: inset(80% 0 5% 0);  transform: translate(-2px,-2px);}
+      50%,90%  { clip-path: inset(0 0 100% 0);  transform: translate(0); }
+    }
+    @keyframes glitch2 {
+      0%,100% { clip-path: inset(95% 0 0% 0);  transform: translate(2px, 0);  }
+      10%      { clip-path: inset(10% 0 75% 0); transform: translate(-2px, 0); }
+      20%      { clip-path: inset(50% 0 30% 0); transform: translate(1px, 0);  }
+      30%      { clip-path: inset(25% 0 55% 0); transform: translate(-1px,-2px);}
+      40%      { clip-path: inset(70% 0 20% 0); transform: translate(2px, 2px); }
+      50%,90%  { clip-path: inset(100% 0 0 0);  transform: translate(0); }
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0px); }
+      50%      { transform: translateY(-12px); }
+    }
+    @keyframes flicker {
+      0%,19.999%,22%,62.999%,64%,64.999%,70%,100% { opacity: 1; }
+      20%,21.999%,63%,63.999%,65%,69.999%          { opacity: 0.4; }
+    }
+    @keyframes pulseNeon {
+      0%,100% { opacity: 1;   box-shadow: 0 0 8px #FFE600, 0 0 20px #FFE60044; }
+      50%      { opacity: 0.8; box-shadow: 0 0 20px #FFE600, 0 0 60px #FFE60088; }
+    }
+    @keyframes particleFloat {
+      0%,100% { transform: translateY(0) translateX(0);    opacity: 0.2; }
+      25%      { transform: translateY(-20px) translateX(10px); opacity: 0.5; }
+      50%      { transform: translateY(-10px) translateX(-5px); opacity: 0.3; }
+      75%      { transform: translateY(-30px) translateX(8px);  opacity: 0.4; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==============================================
+       GLITCH TEXT
+    ============================================== */
+    .glitch-wrapper { position: relative; display: inline-block; }
+    .glitch-text {
+      position: relative;
+      color: #FFE600;
+      text-shadow: 0 0 10px #FFE60077;
+    }
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+    }
+    .glitch-text::before {
+      color: #00FFFF;
+      text-shadow: 2px 0 #00FFFF;
+      animation: glitch 3s infinite;
+    }
+    .glitch-text::after {
+      color: #FF2D78;
+      text-shadow: -2px 0 #FF2D78;
+      animation: glitch2 3s infinite;
+    }
+
+    /* ==============================================
+       CARDS
+    ============================================== */
+    .card-cyber {
+      background: linear-gradient(135deg, rgba(14,14,32,0.85), rgba(22,22,40,0.9));
+      border: 1px solid rgba(255,230,0,0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-cyber::before {
+      content: '';
+      position: absolute; top: 0; left: -100%;
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, #FFE600, transparent);
+      transition: left 0.5s ease;
+    }
+    .card-cyber:hover::before { left: 100%; }
+    .card-cyber:hover {
+      border-color: rgba(255,230,0,0.55);
+      box-shadow: 0 0 24px rgba(255,230,0,0.12), 0 8px 40px rgba(0,0,0,0.5);
+      transform: translateY(-5px);
+    }
+
+    .card-eva {
+      background: linear-gradient(135deg, rgba(14,14,32,0.85), rgba(26,10,42,0.9));
+      border: 1px solid rgba(255,10,42,0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-eva::before {
+      content: '';
+      position: absolute; top: 0; left: -100%;
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, #FF0A2A, transparent);
+      transition: left 0.5s ease;
+    }
+    .card-eva:hover::before { left: 100%; }
+    .card-eva:hover {
+      border-color: rgba(255,10,42,0.55);
+      box-shadow: 0 0 24px rgba(255,10,42,0.12), 0 8px 40px rgba(0,0,0,0.5);
+      transform: translateY(-5px);
+    }
+
+    .card-cyan {
+      background: linear-gradient(135deg, rgba(14,14,32,0.85), rgba(10,26,42,0.9));
+      border: 1px solid rgba(0,255,255,0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-cyan::before {
+      content: '';
+      position: absolute; top: 0; left: -100%;
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, #00FFFF, transparent);
+      transition: left 0.5s ease;
+    }
+    .card-cyan:hover::before { left: 100%; }
+    .card-cyan:hover {
+      border-color: rgba(0,255,255,0.55);
+      box-shadow: 0 0 24px rgba(0,255,255,0.12), 0 8px 40px rgba(0,0,0,0.5);
+      transform: translateY(-5px);
+    }
+
+    /* ==============================================
+       SKILL TAGS
+    ============================================== */
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 2px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border: 1px solid;
+      transition: all 0.25s ease;
+      cursor: default;
+    }
+    .skill-tag:hover { transform: scale(1.08); }
+
+    .tag-yellow { color: #FFE600; border-color: rgba(255,230,0,0.35); background: rgba(255,230,0,0.07); }
+    .tag-yellow:hover { box-shadow: 0 0 14px rgba(255,230,0,0.3); }
+    .tag-red    { color: #FF0A2A; border-color: rgba(255,10,42,0.35);  background: rgba(255,10,42,0.07);  }
+    .tag-red:hover    { box-shadow: 0 0 14px rgba(255,10,42,0.3);  }
+    .tag-cyan   { color: #00FFFF; border-color: rgba(0,255,255,0.35); background: rgba(0,255,255,0.07); }
+    .tag-cyan:hover   { box-shadow: 0 0 14px rgba(0,255,255,0.3);  }
+
+    /* ==============================================
+       BUTTONS
+    ============================================== */
+    .btn-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 36px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #080812;
+      background: #FFE600;
+      border: none;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 24px rgba(255,230,0,0.4);
+      overflow: hidden;
+    }
+    .btn-primary:hover {
+      background: #ffec00;
+      box-shadow: 0 0 40px rgba(255,230,0,0.7), 0 0 80px rgba(255,230,0,0.2);
+      transform: translateY(-2px);
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 35%, rgba(255,255,255,0.35) 50%, transparent 65%);
+      transform: translateX(-100%);
+      transition: transform 0.55s ease;
+    }
+    .btn-primary:hover::before { transform: translateX(100%); }
+
+    .btn-outline {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 36px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #00FFFF;
+      background: transparent;
+      border: 1px solid #00FFFF;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 12px rgba(0,255,255,0.2), inset 0 0 12px rgba(0,255,255,0.08);
+    }
+    .btn-outline:hover {
+      background: rgba(0,255,255,0.08);
+      box-shadow: 0 0 32px rgba(0,255,255,0.5), inset 0 0 20px rgba(0,255,255,0.12);
+      transform: translateY(-2px);
+    }
+
+    /* ==============================================
+       NAVBAR
+    ============================================== */
+    .nav-link {
+      position: relative;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+      transition: color 0.3s ease;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: #FFE600;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: #FFE600; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ==============================================
+       SECTION TITLES
+    ============================================== */
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .section-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .section-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255,230,0,0.5), transparent);
+    }
+
+    /* ==============================================
+       HERO GRID BACKGROUND
+    ============================================== */
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(255,230,0,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,230,0,0.035) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* ==============================================
+       FORM INPUTS
+    ============================================== */
+    .cyber-input {
+      width: 100%;
+      background: rgba(14,14,32,0.7);
+      border: 1px solid rgba(255,230,0,0.2);
+      border-radius: 2px;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    .cyber-input::placeholder { color: #475569; }
+    .cyber-input:focus {
+      border-color: #FFE600;
+      box-shadow: 0 0 0 1px rgba(255,230,0,0.2), 0 0 20px rgba(255,230,0,0.06);
+    }
+
+    /* ==============================================
+       SCROLL REVEAL
+    ============================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile menu transition */
+    #mobile-menu {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+    }
+
+    /* Geo shapes */
+    .geo-shape {
+      position: absolute;
+      opacity: 0.055;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="transition: background 0.3s, border 0.3s, backdrop-filter 0.3s;">
+    <div style="max-width:1152px; margin:0 auto; padding:0 24px;">
+      <div class="flex items-center justify-between" style="height:64px;">
+
+        <!-- Logo -->
+        <a href="#inicio" class="font-orbitron font-black text-xl tracking-widest" style="text-decoration:none;">
+          <span style="color:#FFE600;">KPH</span><span style="color:#00FFFF;">_</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center" style="gap:32px;">
+          <a href="#inicio"    class="nav-link">Inicio</a>
+          <a href="#sobre-mi" class="nav-link">Sobre mi</a>
+          <a href="#skills"   class="nav-link">Skills</a>
+          <a href="#contacto" class="nav-link">Contacto</a>
+        </div>
+
+        <!-- Desktop CTA -->
+        <a href="#contacto" class="btn-primary hidden md:inline-flex" style="padding:10px 22px; font-size:0.72rem;">
+          Contactame
+        </a>
+
+        <!-- Hamburger -->
+        <button id="menu-btn" class="md:hidden focus:outline-none" style="color:#FFE600; background:none; border:none; cursor:pointer;" aria-label="Toggle menu">
+          <svg id="menu-icon-open"  class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu">
+        <div style="padding:16px 0; border-top:1px solid rgba(255,230,0,0.15);">
+          <a href="#inicio"    class="nav-link" style="display:block; padding:10px 0;" onclick="closeMobileMenu()">Inicio</a>
+          <a href="#sobre-mi" class="nav-link" style="display:block; padding:10px 0;" onclick="closeMobileMenu()">Sobre mi</a>
+          <a href="#skills"   class="nav-link" style="display:block; padding:10px 0;" onclick="closeMobileMenu()">Skills</a>
+          <a href="#contacto" class="nav-link" style="display:block; padding:10px 0;" onclick="closeMobileMenu()">Contacto</a>
+          <a href="#contacto" class="btn-primary" style="margin-top:12px; font-size:0.72rem; padding:10px 22px;" onclick="closeMobileMenu()">Contactame</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="inicio" class="hero-grid relative flex items-center justify-center overflow-hidden" style="min-height:100vh;">
+
+    <!-- Geometric decoration shapes -->
+    <div class="geo-shape" style="width:380px; height:380px; border:1px solid #FFE600; top:40px; right:-80px; transform:rotate(45deg);"></div>
+    <div class="geo-shape" style="width:260px; height:260px; border:1px solid #00FFFF; bottom:80px; left:-60px; transform:rotate(12deg);"></div>
+    <div class="geo-shape" style="width:180px; height:180px; border:1px solid #FF0A2A; top:35%; left:40px; transform:rotate(-12deg);"></div>
+
+    <!-- Ambient glow orbs -->
+    <div class="absolute rounded-full" style="width:320px; height:320px; background:#FFE600; opacity:0.03; top:25%; left:20%; filter:blur(80px); animation:float 7s ease-in-out infinite; pointer-events:none;"></div>
+    <div class="absolute rounded-full" style="width:260px; height:260px; background:#00FFFF; opacity:0.03; bottom:25%; right:20%; filter:blur(80px); animation:float 9s ease-in-out infinite reverse; pointer-events:none;"></div>
+
+    <!-- Top accent lines -->
+    <div class="absolute top-0 left-0 right-0" style="height:2px; background:linear-gradient(90deg, transparent, #FFE600, transparent);"></div>
+    <div class="absolute" style="top:2px; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, #FF0A2A, transparent); opacity:0.5;"></div>
+
+    <!-- Particles layer -->
+    <div id="hero-particles" class="absolute inset-0" style="pointer-events:none; z-index:1;"></div>
+
+    <!-- Content -->
+    <div class="relative text-center" style="z-index:10; max-width:900px; margin:0 auto; padding:0 24px;">
+
+      <!-- System status badge -->
+      <div class="font-mono" style="color:#00FFFF; font-size:0.72rem; letter-spacing:0.2em; margin-bottom:28px; opacity:0.75; animation:flicker 5s linear infinite;">
+        &gt;&nbsp;SYSTEM_ONLINE&nbsp;::&nbsp;PORTFOLIO_v2.0&nbsp;::&nbsp;STATUS:&nbsp;<span style="color:#FFE600;">ACTIVE</span>
+      </div>
+
+      <!-- Name with glitch effect -->
+      <h1 class="font-orbitron font-black" style="text-transform:uppercase; line-height:1; margin-bottom:16px;">
+        <div class="glitch-wrapper">
+          <span class="glitch-text" data-text="KALED" style="font-size:clamp(3.2rem, 11vw, 7rem); display:block;">KALED</span>
+        </div>
+        <span style="font-size:clamp(2.5rem, 9vw, 5.5rem); color:#ffffff; display:block;">PACHECO</span>
+        <span style="font-size:clamp(2.5rem, 9vw, 5.5rem); color:#FFE600;">_</span>
+      </h1>
+
+      <!-- Divider with role -->
+      <div class="flex items-center justify-center" style="gap:16px; margin-bottom:24px; margin-top:16px;">
+        <div style="height:1px; width:50px; background:#00FFFF;"></div>
+        <span class="font-mono" style="color:#00FFFF; font-size:0.9rem; letter-spacing:0.18em; text-transform:uppercase; animation:flicker 6s linear infinite;">
+          Frontend &amp; Mobile Developer
+        </span>
+        <div style="height:1px; width:50px; background:#00FFFF;"></div>
+      </div>
+
+      <!-- Value proposition -->
+      <p style="color:#cbd5e1; font-size:clamp(1rem, 2.5vw, 1.2rem); max-width:640px; margin:0 auto 40px; line-height:1.7;">
+        Ayudo a&nbsp;<span style="color:#FFE600; font-weight:600;">transformar ideas</span>&nbsp;en proyectos
+        &nbsp;<span style="color:#00FFFF; font-weight:600;">visualmente atractivos</span>&nbsp;y funcionales.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center" style="gap:16px;">
+        <a href="#contacto" id="hero-cta-primary" class="btn-primary">
+          <svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          Mas informacion
+        </a>
+        <a href="#sobre-mi" id="hero-cta-secondary" class="btn-outline">
+          <svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          Sobre mi
+        </a>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute flex flex-col items-center" style="bottom:32px; left:50%; transform:translateX(-50%); opacity:0.45; gap:6px;">
+        <span class="font-mono" style="font-size:9px; color:#FFE600; letter-spacing:0.25em;">SCROLL</span>
+        <div style="width:1px; height:36px; background:linear-gradient(to bottom, #FFE600, transparent); animation:pulseNeon 2s ease-in-out infinite;"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SOBRE MI
+  ============================================================ -->
+  <section id="sobre-mi" class="relative overflow-hidden" style="padding:96px 0;">
+    <!-- Right ambient gradient -->
+    <div class="absolute right-0 top-0" style="width:280px; height:100%; background:linear-gradient(to left, rgba(255,10,42,0.04), transparent); pointer-events:none;"></div>
+
+    <div style="max-width:1152px; margin:0 auto; padding:0 24px;">
+
+      <!-- Section heading -->
+      <div class="section-line reveal">
+        <h2 class="section-title text-white" style="font-size:clamp(1.4rem, 4vw, 2rem);">
+          <span style="color:#FF0A2A;">//</span>&nbsp;Sobre_Mi
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 items-center" style="gap:64px;">
+
+        <!-- Avatar Card -->
+        <div class="reveal flex justify-center md:justify-start">
+          <div class="relative" style="width:100%; max-width:360px;">
+            <!-- EVA corner brackets -->
+            <div class="absolute" style="top:-8px; left:-8px; width:24px; height:24px; border-top:2px solid #FFE600; border-left:2px solid #FFE600;"></div>
+            <div class="absolute" style="top:-8px; right:-8px; width:24px; height:24px; border-top:2px solid #FFE600; border-right:2px solid #FFE600;"></div>
+            <div class="absolute" style="bottom:-8px; left:-8px; width:24px; height:24px; border-bottom:2px solid #00FFFF; border-left:2px solid #00FFFF;"></div>
+            <div class="absolute" style="bottom:-8px; right:-8px; width:24px; height:24px; border-bottom:2px solid #00FFFF; border-right:2px solid #00FFFF;"></div>
+
+            <div class="card-cyber" style="padding:40px 32px; text-align:center;">
+              <!-- Hexagon avatar -->
+              <div class="flex items-center justify-center" style="width:112px; height:112px; margin:0 auto 16px; background:linear-gradient(135deg,#FFE600,#FF0A2A); clip-path:polygon(10% 0%,90% 0%,100% 10%,100% 90%,90% 100%,10% 100%,0% 90%,0% 10%); animation:float 6s ease-in-out infinite;">
+                <span class="font-orbitron font-black" style="font-size:2.5rem; color:#080812;">KP</span>
+              </div>
+              <div class="font-orbitron font-bold" style="font-size:1.1rem; color:#FFE600; letter-spacing:0.1em;">KALED PACHECO</div>
+              <div class="font-mono" style="font-size:0.72rem; color:#00FFFF; letter-spacing:0.2em; margin-top:4px; opacity:0.8;">HERNANDEZ</div>
+
+              <!-- Status indicators -->
+              <div style="margin-top:24px; display:flex; flex-direction:column; gap:8px; text-align:left;">
+                <div class="flex items-center font-mono" style="gap:12px; font-size:0.72rem;">
+                  <div style="width:8px; height:8px; border-radius:50%; background:#00FF88; animation:pulse 2s ease-in-out infinite; flex-shrink:0;"></div>
+                  <span style="color:#64748b;">STATUS:</span>
+                  <span style="color:#00FF88;">DISPONIBLE</span>
+                </div>
+                <div class="flex items-center font-mono" style="gap:12px; font-size:0.72rem;">
+                  <div style="width:8px; height:8px; border-radius:50%; background:#FFE600; flex-shrink:0;"></div>
+                  <span style="color:#64748b;">ROLE:</span>
+                  <span style="color:#FFE600;">FRONTEND &amp; MOBILE</span>
+                </div>
+                <div class="flex items-center font-mono" style="gap:12px; font-size:0.72rem;">
+                  <div style="width:8px; height:8px; border-radius:50%; background:#00FFFF; flex-shrink:0;"></div>
+                  <span style="color:#64748b;">BASE:</span>
+                  <span style="color:#00FFFF;">MEXICO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text content -->
+        <div class="reveal" style="display:flex; flex-direction:column; gap:20px;">
+          <div class="font-mono" style="font-size:0.72rem; color:#FF0A2A; letter-spacing:0.2em;">[ UNIT_01 :: PERSONAL_LOG ]</div>
+
+          <p style="color:#cbd5e1; line-height:1.8; font-size:clamp(0.95rem, 2vw, 1.05rem);">
+            El software para mi es una <span style="color:#FFE600; font-weight:600;">pasion</span>. El poder crear soluciones para absolutamente todo me genera emocion; cada linea de codigo es una oportunidad de impactar el mundo digital de manera positiva.
+          </p>
+
+          <p style="color:#cbd5e1; line-height:1.8; font-size:clamp(0.95rem, 2vw, 1.05rem);">
+            El ser parte de <span style="color:#00FFFF; font-weight:600;">programas innovadores</span> es una de mis metas a futuro. Creo firmemente que la tecnologia bien aplicada puede transformar cualquier idea en una experiencia extraordinaria.
+          </p>
+
+          <!-- EVA-style quote -->
+          <div style="border-left:2px solid #FF0A2A; padding-left:16px; margin-top:8px;">
+            <p class="font-mono" style="font-size:0.85rem; color:#64748b; font-style:italic; line-height:1.7;">
+              "El codigo no es solo instrucciones para una maquina;<br/>
+               es el lenguaje con el que construimos el futuro."
+            </p>
+            <span class="font-mono" style="font-size:0.72rem; color:#FF0A2A; display:block; margin-top:6px;">-- KPH_2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SKILLS
+  ============================================================ -->
+  <section id="skills" class="relative" style="background:#0D0D1A; padding:96px 0;">
+    <!-- Top accent line -->
+    <div class="absolute top-0 left-0 right-0" style="height:1px; background:linear-gradient(90deg, transparent, #00FFFF, transparent); opacity:0.3;"></div>
+
+    <div style="max-width:1152px; margin:0 auto; padding:0 24px;">
+
+      <!-- Section heading -->
+      <div class="section-line reveal">
+        <h2 class="section-title text-white" style="font-size:clamp(1.4rem, 4vw, 2rem);">
+          <span style="color:#00FFFF;">//</span>&nbsp;Skills_Matrix
+        </h2>
+      </div>
+
+      <!-- ── HARD SKILLS ── -->
+      <div style="margin-bottom:64px;">
+        <div class="font-mono reveal" style="color:#00FFFF; font-size:0.72rem; letter-spacing:0.2em; margin-bottom:32px;">
+          &gt;&nbsp;HARD_SKILLS&nbsp;::&nbsp;TECH_STACK
+        </div>
+
+        <div class="grid md:grid-cols-3" style="gap:24px;">
+
+          <!-- Frontend Card -->
+          <div class="card-cyber reveal" style="padding:28px;">
+            <div class="flex items-center" style="gap:12px; margin-bottom:20px;">
+              <div class="flex items-center justify-center" style="width:36px; height:36px; background:rgba(255,230,0,0.1); border:1px solid rgba(255,230,0,0.25);">
+                <svg style="width:18px; height:18px; color:#FFE600;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <h3 class="font-orbitron font-bold" style="font-size:0.82rem; color:#FFE600; letter-spacing:0.1em;">FRONTEND</h3>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="skill-tag tag-yellow">HTML5</span>
+              <span class="skill-tag tag-yellow">CSS3</span>
+              <span class="skill-tag tag-yellow">JavaScript</span>
+              <span class="skill-tag tag-yellow">React</span>
+              <span class="skill-tag tag-yellow">Next.js</span>
+            </div>
+          </div>
+
+          <!-- Backend & BD Card -->
+          <div class="card-eva reveal" style="padding:28px;">
+            <div class="flex items-center" style="gap:12px; margin-bottom:20px;">
+              <div class="flex items-center justify-center" style="width:36px; height:36px; background:rgba(255,10,42,0.1); border:1px solid rgba(255,10,42,0.25);">
+                <svg style="width:18px; height:18px; color:#FF0A2A;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+              </div>
+              <h3 class="font-orbitron font-bold" style="font-size:0.82rem; color:#FF0A2A; letter-spacing:0.1em;">BACKEND &amp; BD</h3>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="skill-tag tag-red">Kotlin</span>
+              <span class="skill-tag tag-red">Java</span>
+              <span class="skill-tag tag-red">Javalin</span>
+              <span class="skill-tag tag-red">Spring Boot</span>
+              <span class="skill-tag tag-red">MySQL</span>
+              <span class="skill-tag tag-red">Room</span>
+            </div>
+          </div>
+
+          <!-- Tools Card -->
+          <div class="card-cyan reveal" style="padding:28px;">
+            <div class="flex items-center" style="gap:12px; margin-bottom:20px;">
+              <div class="flex items-center justify-center" style="width:36px; height:36px; background:rgba(0,255,255,0.1); border:1px solid rgba(0,255,255,0.25);">
+                <svg style="width:18px; height:18px; color:#00FFFF;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <h3 class="font-orbitron font-bold" style="font-size:0.82rem; color:#00FFFF; letter-spacing:0.1em;">HERRAMIENTAS</h3>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="skill-tag tag-cyan">Git</span>
+              <span class="skill-tag tag-cyan">GitHub</span>
+              <span class="skill-tag tag-cyan">Docker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SOFT SKILLS ── -->
+      <div>
+        <div class="font-mono reveal" style="color:#FFE600; font-size:0.72rem; letter-spacing:0.2em; margin-bottom:32px;">
+          &gt;&nbsp;SOFT_SKILLS&nbsp;::&nbsp;HUMAN_INTERFACE
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3" style="gap:24px;">
+
+          <!-- Comunicacion Asertiva -->
+          <div class="card-cyber reveal" style="padding:28px;">
+            <div class="flex items-start" style="gap:16px; margin-bottom:16px;">
+              <div class="flex items-center justify-center flex-shrink-0" style="width:48px; height:48px; background:rgba(255,230,0,0.08); border:1px solid rgba(255,230,0,0.25); transition:all 0.3s ease;">
+                <svg style="width:24px; height:24px; color:#FFE600;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-orbitron font-bold" style="font-size:0.72rem; color:#FFE600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">Comunicacion Asertiva</h4>
+                <div style="width:32px; height:1px; background:#FFE600; opacity:0.5;"></div>
+              </div>
+            </div>
+            <p style="color:#64748b; font-size:0.85rem; line-height:1.7;">
+              Capacidad para <span style="color:#94a3b8;">traducir requerimientos tecnicos</span> a lenguaje de negocio para los clientes, generando confianza y claridad.
+            </p>
+          </div>
+
+          <!-- Resolucion de Problemas -->
+          <div class="card-eva reveal" style="padding:28px;">
+            <div class="flex items-start" style="gap:16px; margin-bottom:16px;">
+              <div class="flex items-center justify-center flex-shrink-0" style="width:48px; height:48px; background:rgba(255,10,42,0.08); border:1px solid rgba(255,10,42,0.25); transition:all 0.3s ease;">
+                <svg style="width:24px; height:24px; color:#FF0A2A;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-orbitron font-bold" style="font-size:0.72rem; color:#FF0A2A; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">Resolucion de Problemas</h4>
+                <div style="width:32px; height:1px; background:#FF0A2A; opacity:0.5;"></div>
+              </div>
+            </div>
+            <p style="color:#64748b; font-size:0.85rem; line-height:1.7;">
+              Enfoque <span style="color:#94a3b8;">analitico</span> para desglosar problemas complejos en soluciones de codigo eficientes y escalables.
+            </p>
+          </div>
+
+          <!-- Adaptabilidad -->
+          <div class="card-cyan reveal" style="padding:28px;">
+            <div class="flex items-start" style="gap:16px; margin-bottom:16px;">
+              <div class="flex items-center justify-center flex-shrink-0" style="width:48px; height:48px; background:rgba(0,255,255,0.08); border:1px solid rgba(0,255,255,0.25); transition:all 0.3s ease;">
+                <svg style="width:24px; height:24px; color:#00FFFF;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-orbitron font-bold" style="font-size:0.72rem; color:#00FFFF; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">Adaptabilidad &amp; Aprendizaje</h4>
+                <div style="width:32px; height:1px; background:#00FFFF; opacity:0.5;"></div>
+              </div>
+            </div>
+            <p style="color:#64748b; font-size:0.85rem; line-height:1.7;">
+              Capacidad para <span style="color:#94a3b8;">dominar nuevas tecnologias</span> rapidamente segun las necesidades del proyecto.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom accent line -->
+    <div class="absolute bottom-0 left-0 right-0" style="height:1px; background:linear-gradient(90deg, transparent, #FFE600, transparent); opacity:0.3;"></div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACTO
+  ============================================================ -->
+  <section id="contacto" class="hero-grid relative overflow-hidden" style="padding:96px 0;">
+    <!-- Ambient glows -->
+    <div class="absolute rounded-full" style="top:0; left:33%; width:384px; height:384px; background:#FF0A2A; opacity:0.025; filter:blur(100px); pointer-events:none;"></div>
+    <div class="absolute rounded-full" style="bottom:0; right:33%; width:384px; height:384px; background:#FFE600; opacity:0.025; filter:blur:100px; pointer-events:none;"></div>
+
+    <div class="relative" style="max-width:1152px; margin:0 auto; padding:0 24px; z-index:10;">
+
+      <!-- Section heading -->
+      <div class="section-line reveal">
+        <h2 class="section-title text-white" style="font-size:clamp(1.4rem, 4vw, 2rem);">
+          <span style="color:#FFE600;">//</span>&nbsp;Contacto
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2" style="gap:64px;">
+
+        <!-- Info Panel -->
+        <div class="reveal" style="display:flex; flex-direction:column; gap:28px;">
+          <p style="color:#cbd5e1; font-size:1.05rem; line-height:1.8;">
+            Tienes un proyecto en mente? Me encantaria escucharte.
+            <span style="color:#FFE600; font-weight:600;">Trabajemos juntos</span> para convertir tu idea en realidad.
+          </p>
+
+          <!-- GitHub Link -->
+          <a href="https://github.com/kaled34" target="_blank" rel="noopener noreferrer" id="contact-github"
+             class="card-cyber flex items-center" style="gap:16px; padding:16px; text-decoration:none;">
+            <div class="flex items-center justify-center flex-shrink-0" style="width:44px; height:44px; background:rgba(255,230,0,0.08); border:1px solid rgba(255,230,0,0.25);">
+              <svg style="width:22px; height:22px; color:#FFE600;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-mono" style="color:#FFE600; font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase;">GitHub</div>
+              <div style="color:#cbd5e1; font-size:0.9rem; margin-top:2px;">github.com/kaled34</div>
+            </div>
+            <svg style="width:16px; height:16px; color:#475569; margin-left:auto; transition:all 0.3s ease;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+
+          <!-- Email Link -->
+          <a href="mailto:Pachecokaled7@gmail.com" id="contact-email"
+             class="card-cyan flex items-center" style="gap:16px; padding:16px; text-decoration:none;">
+            <div class="flex items-center justify-center flex-shrink-0" style="width:44px; height:44px; background:rgba(0,255,255,0.08); border:1px solid rgba(0,255,255,0.25);">
+              <svg style="width:22px; height:22px; color:#00FFFF;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-mono" style="color:#00FFFF; font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase;">Email</div>
+              <div style="color:#cbd5e1; font-size:0.9rem; margin-top:2px;">Pachecokaled7@gmail.com</div>
+            </div>
+            <svg style="width:16px; height:16px; color:#475569; margin-left:auto; transition:all 0.3s ease;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+
+          <!-- EVA Terminal Status -->
+          <div class="font-mono" style="font-size:0.78rem; line-height:2; padding:16px; border:1px solid rgba(255,230,0,0.1); background:rgba(14,14,32,0.5);">
+            <div style="color:#FF0A2A;">NERV_SYS &gt; CONTACT_PROTOCOL_INITIALIZED</div>
+            <div style="color:#00FFFF;">MODE: OPEN_TO_OPPORTUNITIES</div>
+            <div style="color:#FFE600;">RESPONSE_TIME: &lt; 24h</div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="reveal">
+          <div class="relative">
+            <!-- Corner brackets -->
+            <div class="absolute" style="top:-8px; left:-8px; width:20px; height:20px; border-top:2px solid #FFE600; border-left:2px solid #FFE600; pointer-events:none;"></div>
+            <div class="absolute" style="bottom:-8px; right:-8px; width:20px; height:20px; border-bottom:2px solid #FF0A2A; border-right:2px solid #FF0A2A; pointer-events:none;"></div>
+
+            <form id="contact-form" class="card-cyber" style="padding:40px;" onsubmit="handleFormSubmit(event)">
+              <div class="font-mono" style="color:#00FFFF; font-size:0.72rem; letter-spacing:0.2em; margin-bottom:24px;">[ MENSAJE_DIRECTO ]</div>
+
+              <!-- Name field -->
+              <div style="margin-bottom:20px;">
+                <label class="font-mono" for="contact-name" style="color:#64748b; font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; display:block; margin-bottom:8px;">Nombre</label>
+                <input type="text" id="contact-name" name="name" placeholder="Tu nombre completo" class="cyber-input" required />
+              </div>
+
+              <!-- Email field -->
+              <div style="margin-bottom:20px;">
+                <label class="font-mono" for="contact-email-input" style="color:#64748b; font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; display:block; margin-bottom:8px;">Correo Electronico</label>
+                <input type="email" id="contact-email-input" name="email" placeholder="tu@email.com" class="cyber-input" required />
+              </div>
+
+              <!-- Message field -->
+              <div style="margin-bottom:24px;">
+                <label class="font-mono" for="contact-message" style="color:#64748b; font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; display:block; margin-bottom:8px;">Mensaje</label>
+                <textarea id="contact-message" name="message" rows="5" placeholder="Cuentame sobre tu proyecto..." class="cyber-input" style="resize:none;" required></textarea>
+              </div>
+
+              <!-- Submit button -->
+              <button type="submit" id="form-submit-btn" class="btn-primary" style="width:100%;">
+                <svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                Enviar Mensaje
+              </button>
+
+              <!-- Success message -->
+              <div id="form-success" style="display:none; text-align:center; font-family:'Share Tech Mono',monospace; font-size:0.85rem; color:#00FF88; border:1px solid rgba(0,255,136,0.25); background:rgba(0,255,136,0.06); padding:12px; margin-top:16px;">
+                ✓ Mensaje enviado. Respondere pronto.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer style="background:#080812; border-top:1px solid rgba(255,230,0,0.1); padding:32px 0;">
+    <div class="flex flex-col sm:flex-row items-center justify-between" style="max-width:1152px; margin:0 auto; padding:0 24px; gap:16px;">
+
+      <div class="font-orbitron font-black text-xl" style="letter-spacing:0.2em; color:#FFE600;">
+        KPH<span style="color:#00FFFF;">_</span>
+      </div>
+
+      <p class="font-mono text-center" style="font-size:0.72rem; color:#475569;">
+        &copy; 2026 Kaled Pacheco Hernandez &mdash; Built with code &amp; passion
+      </p>
+
+      <div class="flex items-center" style="gap:16px;">
+        <a href="https://github.com/kaled34" target="_blank" rel="noopener noreferrer" style="color:#475569; transition:color 0.3s ease;" aria-label="GitHub"
+           onmouseover="this.style.color='#FFE600'" onmouseout="this.style.color='#475569'">
+          <svg style="width:20px; height:20px;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="mailto:Pachecokaled7@gmail.com" style="color:#475569; transition:color 0.3s ease;" aria-label="Email"
+           onmouseover="this.style.color='#00FFFF'" onmouseout="this.style.color='#475569'">
+          <svg style="width:20px; height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ── NAVBAR SCROLL BEHAVIOR ──────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.style.background    = 'rgba(8,8,18,0.92)';
+        navbar.style.backdropFilter = 'blur(12px)';
+        navbar.style.borderBottom  = '1px solid rgba(255,230,0,0.1)';
+      } else {
+        navbar.style.background    = '';
+        navbar.style.backdropFilter = '';
+        navbar.style.borderBottom  = '';
+      }
+    });
+
+    // ── MOBILE MENU ─────────────────────────────────────────────
+    const menuBtn    = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen   = document.getElementById('menu-icon-open');
+    const iconClose  = document.getElementById('menu-icon-close');
+    let menuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+        mobileMenu.style.opacity   = '1';
+        iconOpen.style.display     = 'none';
+        iconClose.style.display    = 'block';
+      } else { closeMobileMenu(); }
+    });
+
+    function closeMobileMenu() {
+      menuOpen = false;
+      mobileMenu.style.maxHeight = '0';
+      mobileMenu.style.opacity   = '0';
+      iconOpen.style.display     = 'block';
+      iconClose.style.display    = 'none';
+    }
+
+    // ── SCROLL REVEAL ────────────────────────────────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── CONTACT FORM ─────────────────────────────────────────────
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name    = document.getElementById('contact-name').value;
+      const email   = document.getElementById('contact-email-input').value;
+      const message = document.getElementById('contact-message').value;
+
+      const subject = encodeURIComponent('Contacto desde portafolio - ' + name);
+      const body    = encodeURIComponent('Nombre: ' + name + '\nEmail: ' + email + '\n\nMensaje:\n' + message);
+
+      window.open('mailto:Pachecokaled7@gmail.com?subject=' + subject + '&body=' + body, '_blank');
+
+      const successEl = document.getElementById('form-success');
+      successEl.style.display = 'block';
+      document.getElementById('contact-form').reset();
+      setTimeout(() => { successEl.style.display = 'none'; }, 5000);
+    }
+
+    // ── PARTICLES ────────────────────────────────────────────────
+    const particleColors = ['#FFE600', '#00FFFF', '#FF0A2A', '#FF2D78'];
+    const particleContainer = document.getElementById('hero-particles');
+
+    for (let i = 0; i < 30; i++) {
+      const p     = document.createElement('div');
+      const size  = Math.random() * 3 + 1;
+      const color = particleColors[Math.floor(Math.random() * particleColors.length)];
+      const delay = Math.random() * 5;
+      const dur   = Math.random() * 8 + 6;
+
+      p.style.cssText = [
+        'position:absolute',
+        'border-radius:50%',
+        'pointer-events:none',
+        'width:'  + size + 'px',
+        'height:' + size + 'px',
+        'background:' + color,
+        'left:'   + Math.random() * 100 + '%',
+        'top:'    + Math.random() * 100 + '%',
+        'opacity:' + (Math.random() * 0.4 + 0.1),
+        'box-shadow:0 0 ' + (size * 3) + 'px ' + color,
+        'animation:particleFloat ' + dur + 's ease-in-out ' + delay + 's infinite',
+      ].join(';');
+
+      particleContainer.appendChild(p);
+    }
+
+    // ── ACTIVE NAV HIGHLIGHT ON SCROLL ───────────────────────────
+    const sectionIds = ['inicio', 'sobre-mi', 'skills', 'contacto'];
+    window.addEventListener('scroll', () => {
+      let currentSection = '';
+      sectionIds.forEach(id => {
+        const sec = document.getElementById(id);
+        if (sec && window.scrollY >= sec.offsetTop - 120) currentSection = id;
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.getAttribute('href') === '#' + currentSection) {
+          link.style.color = '#FFE600';
+        } else {
+          link.style.color = '';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
